@@ -1,4 +1,5 @@
 # Yubi Sentinel — Autonomous Fixed-Income Portfolio Management System
+**Submitted by:** Ishaan Mittal (`23BAI10462`) — Vellore Institute of Technology, Bhopal
 
 Yubi Sentinel is a competition-grade, mandate-driven autonomous fixed-income portfolio management platform built for the **Yubi Engineering Campus Challenge (Problem 5)**. It manages **50 independent institutional client accounts** across a reproducible **730-day (two-year) horizon** with **zero executed compliance breaches**, a double-entry financial ledger, a tamper-evident SHA-256 audit chain, systemic `SAFE_HALT` circuit-breaker enforcement, and a five-agent advisory system powered exclusively by **Groq (`groq-sdk`)**.
 
@@ -51,7 +52,7 @@ yubi-sentinel/
 ├── docs/                       # Architecture, API, DB, Testing, Performance, Readiness Report
 ├── src/
 │   ├── shared/                 # Financial constants, Zod API schemas, domain TypeScript types
-│   ├── server/                 # Express bootstrap (`index.ts`), Zod env config, security middleware, mandates
+│   ├── server/                 # Express app (`index.ts`), entrypoint (`server.ts`), Zod env config, security middleware, mandates
 │   ├── api/                    # Versioned REST router (`/api/v1/*`) & simulation loop controller
 │   ├── database/               # SQLite WAL DDL (`connection.ts`) & parameterized seeding (`seed-data.ts`)
 │   ├── engines/                # Bond pricing, valuation, optimisation, risk, liquidity, compliance, execution
@@ -105,14 +106,14 @@ npm run dev      # Unified Express API + Vite React SPA on http://localhost:3000
 
 ## 5. Environment Configuration (Groq AI Only)
 
-Copy `.env.example` to `.env` for local overrides. All Groq requests execute strictly server-side; `GROQ_API_KEY` is never exposed to React or `VITE_*` variables.
+All Groq requests execute strictly server-side; `GROQ_API_KEY` is never exposed to React or `VITE_*` variables.
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `GROQ_API_KEY` | *(optional)* | Server-side Groq API secret (blank/unset runs offline deterministic mode) |
 | `GROQ_ENABLED` | `true` | Enables Groq calls when `GROQ_API_KEY` is configured |
-| `GROQ_MODEL` | `llama-3.3-70b-versatile` | Primary reasoning model for Mandate, Strategy, Risk & Liquidity agents |
-| `GROQ_REVIEW_MODEL` | `llama-3.1-8b-instant` | Independent review model for `INDEPENDENT_REVIEW_AGENT` |
+| `GROQ_MODEL` | `openai/gpt-oss-20b` | Primary reasoning model for Mandate, Strategy, Risk & Liquidity agents |
+| `GROQ_REVIEW_MODEL` | `openai/gpt-oss-20b` | Independent review model for `INDEPENDENT_REVIEW_AGENT` |
 | `SERVER_PORT` | `3000` | HTTP server port |
 | `DATABASE_PATH` | `./data/generated/yubi-sentinel.db` | SQLite WAL database path |
 | `SIMULATION_SEED` | `20260101` | Deterministic PRNG seed |
@@ -196,17 +197,17 @@ Across `day = 1..730`, `advanceSimulationDays` evolves a Vasicek mean-reverting 
 
 ## 15. Verified Benchmark & Simulation Metrics
 
-Measured via `make run` (`seed=20260101`, 730 days, isolated SQLite DB):
+Measured via isolated evaluation (`npx tsx src/simulation/cli/evaluate.ts`, `seed=20260101`, 730 days, isolated SQLite DB, `LIVE_GROQ_AI` mode with `openai/gpt-oss-20b`):
 
 | Metric | Verified Result |
 | --- | --- |
-| End-to-End `make run` (lint + build + 730-day eval + invariants) | **~14.4 s** (SLA `< 180 s`) |
-| Seed + Day-730 AUM | **INR 1,225,632,610.49 -> INR 1,306,296,133.58** |
+| Isolated Evaluation Runtime (`evaluate.ts`, 730 days + 25 live Groq calls + invariants) | **36.50 s** (SLA `< 180 s`) |
+| Seed + Day-730 AUM | **INR 1,225,632,610.49 -> INR 1,306,296,133.58** (+6.58%) |
 | Orders Executed / Rejected Pre-Trade | **1,659 executed / 769 rejected** |
-| Executed Compliance Breaches | **0** (across 31,564+ rule evaluations) |
-| Ledger & Cash Reconciliation | **100% balanced** across all `tx_group_id`s & all 50 accounts |
-| Audit Hash Chain | **2,435+ SHA-256 events** verified intact |
-
+| Executed Compliance Breaches | **0** (across 31,564 rule evaluations) |
+| Live Groq AI Invocations / Fallbacks | **25 invocations / 0 fallbacks** |
+| Ledger & Cash Reconciliation | **Balanced** across all `tx_group_id`s & all 50 accounts |
+| Audit Hash Chain | **2,435 SHA-256 events** verified intact |
 ---
 
 ## 16. Automated Testing Across 8 Suites
