@@ -5,11 +5,15 @@ services:
     ports:
       - "3000:3000"
     environment:
-      NODE_ENV: production
-      SERVER_PORT: 3000
-      DATABASE_PATH: /app/data/generated/yubi-sentinel.db
-      SIMULATION_SEED: 20260101
-      SIMULATION_DAYS: 730
+  NODE_ENV: production
+  SERVER_PORT: 3000
+  DATABASE_PATH: /app/data/generated/yubi-sentinel.db
+  SIMULATION_SEED: 20260101
+  SIMULATION_DAYS: 730
+  GROQ_API_KEY: ${GROQ_API_KEY:-}
+  GROQ_ENABLED: ${GROQ_ENABLED:-true}
+  GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-20b}
+  GROQ_REVIEW_MODEL: ${GROQ_REVIEW_MODEL:-openai/gpt-oss-20b}
     volumes:
       - sentinel_data:/app/data/generated
     restart: unless-stopped
