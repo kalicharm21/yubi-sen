@@ -1,0 +1,18 @@
+services:
+  yubi-sentinel:
+    build: .
+    container_name: yubi-sentinel
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      SERVER_PORT: 3000
+      DATABASE_PATH: /app/data/generated/yubi-sentinel.db
+      SIMULATION_SEED: 20260101
+      SIMULATION_DAYS: 730
+    volumes:
+      - sentinel_data:/app/data/generated
+    restart: unless-stopped
+
+volumes:
+  sentinel_data:

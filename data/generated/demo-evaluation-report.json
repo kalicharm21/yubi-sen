@@ -1,0 +1,30 @@
+{
+  "verifiedAt": "2026-12-06T04:56:59.129Z",
+  "simulationDay": 730,
+  "simulationStatus": "COMPLETED",
+  "seed": 20260101,
+  "totalAum": 1306296133.58,
+  "invariants": {
+    "exactly50Clients": true,
+    "exactly50Mandates": true,
+    "zeroNegativeCashAccounts": true,
+    "zeroNegativeHoldings": true,
+    "doubleEntryLedgerBalanced": true,
+    "cashAccountsReconciledWithLedger": true,
+    "cashAvailablePlusReservedEqualsTotal": true,
+    "portfoliosReconciledWithHoldings": true,
+    "zeroComplianceBreachesInExecutions": true,
+    "zeroDuplicateIdempotencyKeys": true,
+    "auditHashChainValid": true
+  },
+  "counts": {
+    "clientCount": 50,
+    "mandateCount": 50,
+    "totalOrders": 2428,
+    "executedOrders": 1659,
+    "rejectedOrders": 769,
+    "totalComplianceChecks": 31564,
+    "coordinationDecisions": 233,
+    "auditEvents": 2430
+  }
+}

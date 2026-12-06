@@ -1,0 +1,63 @@
+{
+  "name": "yubi-sentinel",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": "22.23.5"
+  },
+  "scripts": {
+    "dev": "tsx src/server/index.ts",
+"start": "tsx src/server/index.ts",
+    "build": "vite build",
+    "preview": "vite preview --port=3000 --host=0.0.0.0",
+    "clean": "rm -rf dist data/eval server.js",
+    "lint": "tsc --noEmit",
+   "test": "vitest run --no-file-parallelism",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "seed": "tsx src/simulation/cli/seed.ts",
+    "simulate": "tsx src/simulation/cli/run-simulation.ts",
+    "verify-invariants": "tsx src/simulation/cli/verify-invariants.ts",
+    "benchmark": "tsx src/simulation/cli/benchmark.ts",
+    "evaluate": "tsx src/simulation/cli/evaluate.ts",
+    "demo": "tsx src/simulation/cli/seed.ts && tsx src/simulation/cli/run-simulation.ts && tsx src/simulation/cli/verify-invariants.ts"
+  },
+  "dependencies": {
+    "@playwright/test": "1.65.2",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/better-sqlite3": "9.6.0",
+    "@types/cors": "2.8.19",
+    "@types/uuid": "10.0.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "better-sqlite3": "13.2.0",
+    "clsx": "2.1.1",
+    "cors": "2.8.6",
+    "dotenv": "17.4.2",
+    "express": "4.22.3",
+    "express-rate-limit": "8.7.5",
+    "fast-check": "4.11.0",
+    "groq-sdk": "1.6.0",
+    "helmet": "8.3.0",
+    "lucide-react": "0.546.0",
+    "motion": "12.43.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "recharts": "3.11.3",
+    "tailwind-merge": "3.7.3",
+    "uuid": "14.0.3",
+    "vite": "8.4.1",
+    "vitest": "5.1.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "4.17.25",
+    "@types/node": "22.20.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "autoprefixer": "10.7.1",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
+  }
+}

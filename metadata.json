@@ -1,0 +1,6 @@
+{
+  "name": "Yubi Sentinel",
+  "description": "Mandate-driven deterministic fixed-income portfolio management system managing 50 independent client accounts across a 730-day simulation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
